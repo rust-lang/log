@@ -1,6 +1,6 @@
 - Feature Name: `structured_logging`
 - Start Date: 2019-03-11
-- RFC PR: [log/rfcs#0296](https://github.com/rust-lang-nursery/log/pull/296)
+- RFC PR: [log/rfcs#0296](https://github.com/rust-lang/log/pull/296)
 
 # Summary
 [summary]: #summary
@@ -540,7 +540,7 @@ Using default features, implementors of the `Log` trait will be able to format s
 
 ## A complete key-values API
 
-The following section details the public API for structured values in `log`, along with possible future extensions. Actual implementation details are excluded for brevity unless they're particularly noteworthy. See the original comment on the [RFC issue](https://github.com/rust-lang-nursery/log/pull/296#issue-222687727) for a reference implementation.
+The following section details the public API for structured values in `log`, along with possible future extensions. Actual implementation details are excluded for brevity unless they're particularly noteworthy. See the original comment on the [RFC issue](https://github.com/rust-lang/log/pull/296#issue-222687727) for a reference implementation.
 
 ### `Error`
 
