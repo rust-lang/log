@@ -5,7 +5,7 @@ A Rust library providing a lightweight logging *facade*.
 
 [![Build status](https://img.shields.io/github/actions/workflow/status/rust-lang/log/main.yml?branch=main)](https://github.com/rust-lang/log/actions)
 [![Latest version](https://img.shields.io/crates/v/log.svg)](https://crates.io/crates/log)
-[![Documentation](https://docs.rs/log/badge.svg)](https://docs.rs/log)
+[![Documentation](https://img.shields.io/docsrs/log/latest)](https://docs.rs/log)
 ![License](https://img.shields.io/crates/l/log.svg)
 
 * [`log` documentation](https://docs.rs/log)
