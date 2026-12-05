@@ -404,9 +404,8 @@ extern crate core as std;
 
 #[cfg(feature = "alloc")]
 use alloc::boxed::Box;
+use core::error;
 use std::cfg;
-#[cfg(feature = "std")]
-use std::error;
 use std::str::FromStr;
 use std::{cmp, fmt, mem};
 
@@ -1588,8 +1587,6 @@ impl fmt::Display for SetLoggerError {
     }
 }
 
-// The Error trait is not available in libcore
-#[cfg(feature = "std")]
 impl error::Error for SetLoggerError {}
 
 /// The type returned by [`from_str`] when the string doesn't match any of the log levels.
@@ -1605,8 +1602,6 @@ impl fmt::Display for ParseLevelError {
     }
 }
 
-// The Error trait is not available in libcore
-#[cfg(feature = "std")]
 impl error::Error for ParseLevelError {}
 
 /// Returns a reference to the logger.
