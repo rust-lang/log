@@ -1,3 +1,4 @@
+use core::error;
 use std::fmt;
 
 /// An error encountered while working with structured data.
@@ -65,10 +66,12 @@ impl From<fmt::Error> for Error {
     }
 }
 
+impl error::Error for Error {}
+
 #[cfg(feature = "std")]
 mod std_support {
     use super::*;
-    use std::{error, io};
+    use std::io;
 
     pub(super) type BoxedError = Box<dyn error::Error + Send + Sync>;
 
@@ -83,8 +86,6 @@ mod std_support {
             }
         }
     }
-
-    impl error::Error for Error {}
 
     impl From<io::Error> for Error {
         fn from(err: io::Error) -> Self {
