@@ -931,7 +931,11 @@ impl<'a> Record<'a> {
         self.metadata.target()
     }
 
-    /// The module path of the message.
+    /// The module path of the record.
+    ///
+    /// For logging macros, this is the module where the macro is expanded.
+    /// It can differ from [`Self::file`] and [`Self::line`], which can point to
+    /// the caller when the macro is invoked in a `#[track_caller]` function.
     #[inline]
     pub fn module_path(&self) -> Option<&'a str> {
         self.module_path.map(|s| s.get())
@@ -946,13 +950,14 @@ impl<'a> Record<'a> {
         }
     }
 
-    /// The source file containing the message.
+    /// The source file of the record.
     #[inline]
     pub fn file(&self) -> Option<&'a str> {
         self.file.map(|s| s.get())
     }
 
-    /// The source file containing the message, if it is a `'static` string.
+    /// The static-only variant of [`Self::file`]: the source file of the record,
+    /// if it is a `'static` string.
     #[inline]
     pub fn file_static(&self) -> Option<&'static str> {
         match self.file {
@@ -961,7 +966,7 @@ impl<'a> Record<'a> {
         }
     }
 
-    /// The line containing the message.
+    /// The line number of the record.
     #[inline]
     pub fn line(&self) -> Option<u32> {
         self.line
