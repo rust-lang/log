@@ -113,7 +113,7 @@ jobs:
           persist-credentials: false
       - run: rustup toolchain add ${TOOLCHAIN} && rustup default ${TOOLCHAIN}
         env:
-          TOOLCHAIN: 1.71
+          TOOLCHAIN: 1.81
       - run: cargo run --verbose --manifest-path test_max_level_features/Cargo.toml
       - run: cargo run --verbose --manifest-path test_max_level_features/Cargo.toml --release
 
