@@ -7,6 +7,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.4.36](https://github.com/rust-lang/log/compare/v0.4.35...v0.4.36) - 2026-12-05
+
+### Other
+
+- Impl `core::error::Error` instead of `std::error::Error`
+- Bump MSRV to v1.81
+- Merge pull request #756 from DanielEScherzer/readme-docs-badge
+- bypass docs.rs for documentation badge
+- update links to repo
+- address `rustdoc::redundant_explicit_links` warnings
+
 ## [0.4.35](https://github.com/rust-lang/log/compare/v0.4.34...v0.4.35) - 2026-10-30
 
 This release doesn't include source changes. It verifies `log`'s new CI/CD processes.
