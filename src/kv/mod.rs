@@ -57,6 +57,26 @@
 //! - `:sval` will capture the value using `sval::Value` (requires the `kv_sval` feature).
 //! - `:serde` will capture the value using `serde::Serialize` (requires the `kv_serde` feature).
 //!
+//! ## Choosing fields and a message
+//!
+//! Write a message that makes sense on its own: some loggers display the message
+//! without its fields. Use fields for values people will filter, correlate, or
+//! aggregate, such as an operation, a request ID, or a duration. Keep names and
+//! types consistent between records; a name like `elapsed_ms` makes the unit
+//! explicit.
+//!
+//! Repeating a value in the message and a field is useful when it matters both
+//! to someone reading the message and to a query. Prefer the numeric form in
+//! the field so a consumer can compare or aggregate it directly.
+//!
+//! ```
+//! let request_id = "req-42";
+//! let elapsed_ms = 31_u64;
+//! log::info!(request_id, elapsed_ms; "Request {request_id} completed");
+//! ```
+//!
+//! A logger decides how to render fields and may not display them by default.
+//!
 //! ## Working with key-values on log records
 //!
 //! Use the [`Record::key_values`](../struct.Record.html#method.key_values) method to access key-values.
