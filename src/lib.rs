@@ -974,9 +974,11 @@ impl<'a> Record<'a> {
     }
 
     /// Create a new [`RecordBuilder`] based on this record.
+    ///
+    /// The builder borrows the underlying log data, not the record itself.
     #[cfg(feature = "kv")]
     #[inline]
-    pub fn to_builder(&self) -> RecordBuilder<'_> {
+    pub fn to_builder(&self) -> RecordBuilder<'a> {
         RecordBuilder {
             record: Record {
                 metadata: Metadata {
