@@ -976,7 +976,7 @@ impl<'a> Record<'a> {
     /// Create a new [`RecordBuilder`] based on this record.
     #[cfg(feature = "kv")]
     #[inline]
-    pub fn to_builder(&self) -> RecordBuilder<'_> {
+    pub fn to_builder(&self) -> RecordBuilder<'a> {
         RecordBuilder {
             record: Record {
                 metadata: Metadata {

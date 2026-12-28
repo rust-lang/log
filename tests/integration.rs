@@ -99,3 +99,29 @@ fn test_line_numbers(logger: &dyn Log, state: &State) {
         assert_eq!(line_number, location - 1);
     }
 }
+
+#[cfg(feature = "kv")]
+#[test]
+fn record_builder_can_outlive_the_source_record() {
+    let target = String::from("temporary");
+    let fields = [("count", 3)];
+    let rebuilt = {
+        let record = Record::builder()
+            .target(&target)
+            .key_values(&fields)
+            .args(format_args!("message"))
+            .build();
+        record.to_builder()
+    }
+    .build();
+
+    assert_eq!(rebuilt.target(), target.as_str());
+    assert_eq!(rebuilt.args().as_str(), Some("message"));
+    assert_eq!(
+        rebuilt
+            .key_values()
+            .get(log::kv::Key::from_str("count"))
+            .and_then(|value| value.to_i64()),
+        Some(3)
+    );
+}
