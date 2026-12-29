@@ -46,8 +46,9 @@ impl<'de> Deserialize<'de> for Level {
             where
                 E: Error,
             {
-                let variant = LOG_LEVEL_NAMES[1..]
-                    .get(v as usize)
+                let variant = usize::try_from(v)
+                    .ok()
+                    .and_then(|variant| LOG_LEVEL_NAMES[1..].get(variant))
                     .ok_or_else(|| Error::invalid_value(Unexpected::Unsigned(v), &self))?;
 
                 self.visit_str(variant)
@@ -141,8 +142,9 @@ impl<'de> Deserialize<'de> for LevelFilter {
             where
                 E: Error,
             {
-                let variant = LOG_LEVEL_NAMES
-                    .get(v as usize)
+                let variant = usize::try_from(v)
+                    .ok()
+                    .and_then(|variant| LOG_LEVEL_NAMES.get(variant))
                     .ok_or_else(|| Error::invalid_value(Unexpected::Unsigned(v), &self))?;
 
                 self.visit_str(variant)
@@ -325,6 +327,12 @@ mod tests {
     }
 
     #[test]
+    fn test_level_de_numeric_overflow() {
+        assert!(serde_json::from_str::<Level>("4294967300").is_err());
+        assert!(serde_json::from_str::<Level>("18446744073709551615").is_err());
+    }
+
+    #[test]
     fn test_level_filter_ser_de() {
         let cases = &[
             (LevelFilter::Off, [level_filter_token("OFF")]),
@@ -393,5 +401,11 @@ mod tests {
         let msg = "unknown variant `errorx`, expected one of \
                    `OFF`, `ERROR`, `WARN`, `INFO`, `DEBUG`, `TRACE`";
         assert_de_tokens_error::<LevelFilter>(&[level_filter_token("errorx")], msg);
+    }
+
+    #[test]
+    fn test_level_filter_de_numeric_overflow() {
+        assert!(serde_json::from_str::<LevelFilter>("4294967300").is_err());
+        assert!(serde_json::from_str::<LevelFilter>("18446744073709551615").is_err());
     }
 }
