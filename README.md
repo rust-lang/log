@@ -106,7 +106,9 @@ The executable itself may use the `log` crate to log as well.
 
 ## Structured logging
 
-If you enable the `kv` feature, you can associate structured data with your log records:
+Enable the `kv` feature to associate structured data with your log records.
+The example below uses `kv_serde`, which enables both `kv` and `kv_std` so
+that `:serde` and `:err` are available.
 
 ```rust
 use log::{info, trace, warn};
@@ -116,7 +118,7 @@ pub fn shave_the_yak(yak: &mut Yak) {
     //
     // You could also use `:?` for `Debug`, or `:%` for `Display`. For a
     // full list, see the `log` crate documentation
-    trace!(target = "yak_events", yak:serde; "Commencing yak shaving");
+    trace!(target: "yak_events", yak:serde; "Commencing yak shaving");
 
     loop {
         match find_a_razor() {
