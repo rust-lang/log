@@ -12,7 +12,7 @@ A lightweight logging facade for Rust
 """
 categories = ["development-tools::debugging"]
 keywords = ["logging"]
-exclude = ["rfcs/**/*"]
+exclude = [".github", ".gitignore", "release-plz.toml", "rfcs/**/*", "triagebot.toml"]
 rust-version = "1.81.0"
 edition = "2021"
 
