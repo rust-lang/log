@@ -118,6 +118,15 @@ mod kv_support {
     pub type Key<'a> = kv::Key<'a>;
     pub type Value<'a> = kv::Value<'a>;
 
+    /// Get a key from the stringified identifier it was written as.
+    ///
+    /// A raw identifier such as `r#type` stringifies with its `r#` prefix,
+    /// which is only source syntax for using a keyword as a name, so it is
+    /// stripped: the key is named `type`.
+    pub fn key_from_ident(ident: &'static str) -> Key<'static> {
+        Key::from_str_static(ident.strip_prefix("r#").unwrap_or(ident))
+    }
+
     // NOTE: Many functions here accept a double reference &&V
     // This is so V itself can be ?Sized, while still letting us
     // erase it to some dyn Trait (because &T is sized)
