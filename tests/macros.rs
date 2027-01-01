@@ -274,6 +274,9 @@ fn kv_ident() {
 fn kv_static_keys() {
     assert_eq!(Some("cat_1"), log::__log_key!(cat_1).to_static_str());
     assert_eq!(Some("cat_1"), log::__log_key!("cat_1").to_static_str());
+    // A raw identifier key is named after the identifier, without the `r#`
+    // prefix that only exists to let it be written in source.
+    assert_eq!(Some("type"), log::__log_key!(r#type).to_static_str());
 
     let cat_1 = "chashu".to_string();
     assert_eq!(None, log::__log_key!(cat_1.as_str()).to_static_str());
